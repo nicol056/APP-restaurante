@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Sabor &amp; Brasa</string>
+    <string name="menu_title">Nuestra carta</string>
+    <string name="menu_subtitle">Sabores de casa · Menú de demostración</string>
+    <string name="all_categories">Todos</string>
+    <string name="starters">Entrantes</string>
+    <string name="mains">Principales</string>
+    <string name="desserts">Postres</string>
+    <string name="empty_menu">No hay platos en esta categoría.</string>
+    <string name="menu_error">No se ha podido cargar la carta.</string>
+    <string name="retry">Reintentar</string>
+</resources>
