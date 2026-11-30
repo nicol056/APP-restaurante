@@ -1,55 +1,37 @@
-# Restaurante · Android con Kotlin
+# Sazón Dorada
 
-Base Android con Clean Architecture y una carta de demostración con filtro por categoría.
-La interfaz usa vistas nativas de Android. No requiere conexión a Internet.
+Carta digital en Android para un restaurante con 12 mesas. La aplicación usa un servidor Node.js y guarda los pedidos en SQLite.
 
-La pantalla inicial reproduce la referencia `diseño/Screenshot_2.png`: Sabor & Brasa,
-tarjetas de comensal y personal, tonos crema y naranja y selección manual de mesa de
-demostración. El botón de comensal abre la carta conservando la mesa seleccionada.
-NFC, lectura óptica, pagos y autenticación de personal no están implementados todavía.
-El acceso de personal muestra un aviso de disponibilidad pendiente.
+- **Cliente**. Elige la mesa, consulta la carta, añade platos y revisa el estado en **Mis pedidos**.
+- **Mesero**. Confirma pedidos para enviarlos a cocina y marca los platos listos como servidos.
+- **Cocinero**. Recibe las comandas confirmadas, empieza la preparación y avisa cuando están listas.
 
-## Arquitectura
+## Iniciar el servidor
 
-```text
-app ──→ domain
-app ──→ data ──→ domain
+Desde la carpeta principal, abre PowerShell. Usa Node.js 24 o posterior y configura dos claves distintas para el personal.
+
+```powershell
+$env:MESERO_CLAVE = 'MesaDorada'
+$env:COCINERO_CLAVE = 'CocinaDorada'
+node '.\backend restaurante\server.mjs'
 ```
 
-- `domain`: Kotlin puro, entidades, contrato `MenuRepository` y `GetMenuUseCase`. No depende de Android ni de data.
-- `data`: implementación local del repositorio con datos de ejemplo.
-- `app`: presentación (Activity, Presenter y estados de pantalla) y composición de dependencias en `AppContainer`.
+El servidor escucha en el puerto 3000. Guarda los pedidos en `backend restaurante/restaurante.sqlite`. Deja el servidor en ejecución mientras uses la aplicación.
 
-El Presenter llama al caso de uso; el caso de uso depende del contrato del dominio.
-AppContainer proporciona la implementación concreta mediante inyección por constructor.
-El filtro se conserva al recrear la Activity.
+## Compilar e instalar en Android
 
-## Abrir y ejecutar
-
-1. Abrir **esta carpeta** (`APP restaurante`) desde Android Studio.
-2. Sincronizar Gradle e instalar el SDK Android 37 si se solicita.
-3. Seleccionar un emulador o dispositivo con Android 8.0 (API 26) o superior.
-4. Ejecutar la configuración del módulo `app`.
-
-Herramientas: AGP 9.4.1, Gradle 9.6.0 y Kotlin JVM 2.2.10 en los módulos puros.
-El módulo Android usa el soporte Kotlin integrado de AGP. Usar el JDK incluido en Android Studio.
-Compatibilidad de herramientas: [documentación oficial de AGP 9.4](https://developer.android.com/build/releases/agp-9-4-0-release-notes).
-La primera sincronización necesita Internet para descargar dependencias.
-`local.properties` contiene la ruta local del SDK y no se sube a Git.
-
-En PowerShell, con JAVA_HOME configurado:
+Abre `APP restaurante` en Android Studio con el SDK 37 y usa el JDK incluido con Android Studio. También puedes compilar desde PowerShell en esa carpeta.
 
 ```powershell
 .\gradlew.bat :app:assembleDebug :domain:test :app:lintDebug
 ```
 
-APK: `app/build/outputs/apk/debug/app-debug.apk`.
+En un móvil físico, activa Depuración USB, autoriza el ordenador y ejecuta estos comandos desde `APP restaurante` con ADB disponible.
 
-## Conectar el backend
+```powershell
+adb devices
+adb reverse tcp:3000 tcp:3000
+adb install -r .\app\build\outputs\apk\debug\app-debug.apk
+```
 
-Crear una implementación de `MenuRepository` en `data` y sustituir `LocalMenuRepository`
-en `AppContainer`. Para operaciones de red, convertir el contrato y caso de uso a
-funciones suspendidas y cargar desde un ViewModel con corrutinas fuera del hilo principal.
-El repositorio actual es local y síncrono. No hay autenticación, pedidos ni persistencia todavía.
-
-Los importes se guardan como céntimos enteros y se muestran en euros.
+Abre **Sazón Dorada**. Si vuelves a conectar el móvil o reinicias ADB, ejecuta de nuevo `adb reverse`. En el emulador estándar, la app accede al servidor del equipo mediante `10.0.2.2`.

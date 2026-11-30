@@ -1,6 +1,6 @@
 package com.restaurante.domain.model
 
-enum class Category { STARTER, MAIN, DESSERT }
+enum class Category { STARTER, MAIN, DESSERT, DRINK, SPECIAL }
 
 data class Dish(
     val id: String,

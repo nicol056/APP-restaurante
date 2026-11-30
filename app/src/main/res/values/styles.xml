@@ -1,8 +1,8 @@
 <resources>
     <style name="Theme.Restaurante" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
-        <item name="android:colorAccent">#B93700</item>
+        <item name="android:colorAccent">#315645</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowBackground">#FAF7F5</item>
+        <item name="android:windowBackground">#F9F5EB</item>
     </style>
 </resources>
